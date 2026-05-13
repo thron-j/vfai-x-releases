@@ -1,56 +1,45 @@
 # VFAi-X Releases
 
-This repository hosts **release artifacts** (update ZIPs and manifests) for the [VFAi-X options trading desktop app](https://github.com/thron-j/vfxai-trader).
+Public release channel for the **VFAi-X options-trading desktop app**.
 
-> The source code lives in a separate private repository. This repo only contains the binary update packages that the in-app updater downloads.
+> Source code lives in a private repository. This repo hosts the installer + update artifacts.
 
----
+## 📥 Download the app
 
-## 📦 Latest release
+**[➜ VFAi-X-3.5v6-Setup.exe](https://github.com/thron-j/vfai-x-releases/releases/latest)** — 1.1 GB Windows installer
 
-Get the latest update package from [Releases](https://github.com/thron-j/vfai-x-releases/releases/latest).
+> A free GitHub account is required to download release assets (GitHub policy).
 
-Each release contains:
+On first launch the app downloads the trading model (17 GB) from Hugging Face. A free Hugging Face account is required for that.
 
-- `vfai-x-update-<version>.zip` — the update payload (app + Python backend + scripts)
-- `vfai-update-manifest-<version>.json` — version, asset name, SHA-256 hash, timestamp
+## 🧠 About the model
 
-The desktop app's built-in updater pulls these automatically. You don't need to download manually unless you're doing a fresh install.
+VFAi-X is powered by the **[VFAi-X 3.5 V2.7 model](https://huggingface.co/tjarvis91/vfai-x-3.5-9b-options)** on Hugging Face — a Volume/Price-Action options-trading model fine-tuned on Qwen3.5-9B. **228 of 233 correct calls** across three independent eval suites, including a 33-case hostile adversarial battery.
 
----
+## ⚠️ Broker requirement: Tradier
 
-## 🧠 Model weights
+The app trades through [Tradier](https://tradier.com) (paper or live). You bring your own Tradier API keys — **the installer ships zero secrets**.
 
-The trading model (~17 GB merged 9B) lives on Hugging Face:
+Optional data-provider keys (Alpha Vantage, Finnhub, Nasdaq Data Link, xAI Grok) plug into Settings the same way.
 
-**[tjarvis91/vfai-x-3.5-9b-options](https://huggingface.co/tjarvis91/vfai-x-3.5-9b-options)**
+## ⚠️ Chat behavior is degraded
 
-The desktop app downloads the model on first run after you accept the gated terms on Hugging Face.
+V2.7 is fine-tuned **exclusively for structured trading decisions**. It is not a general-purpose chatbot. Knowing how to trade came at the cost of knowing how to chat — that trade-off was intentional.
 
----
+## System requirements
 
-## 🖥️ Desktop app
+| | Minimum | Recommended |
+|---|---|---|
+| OS | Windows 10/11 64-bit | Windows 11 |
+| GPU | NVIDIA RTX 3060 12GB | RTX 5070 Ti 16GB |
+| RAM | 16 GB | 32 GB |
+| Disk | 25 GB free after model download | 50 GB |
+| Docker | Required for vLLM (auto-installable) | — |
 
-The full desktop application — Electron UI, Python backend, Tradier integration, paper + live trading modes — installs via the update packages in this repo.
+## Auto-updates
 
-First-time setup walkthrough is in the source repo's README *(coming with the public-source release)*.
+The installed app's built-in updater checks this repo for new releases. On first run you'll be prompted once for a free GitHub Personal Access Token (read-only, `public_repo` scope). The token is cached locally and reused on subsequent checks.
 
----
+## Not financial advice
 
-## ⚖️ License & disclaimer
-
-Apache 2.0 (inherits from underlying [Qwen3-VL-9B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-9B-Instruct) base model).
-
-**This is a research and educational tool. It is NOT investment advice.** Trading involves risk of substantial loss. Paper-trade for at least 90 days before risking real capital. The authors are not Registered Investment Advisors and accept no liability for losses incurred from use of this software.
-
----
-
-## 🔐 Verifying a release
-
-Each release ZIP has a SHA-256 hash in its manifest. To verify:
-
-```powershell
-$expected = (Get-Content vfai-update-manifest-3.5v2.json | ConvertFrom-Json).sha256
-$actual = (Get-FileHash vfai-x-update-3.5v2.zip -Algorithm SHA256).Hash.ToLower()
-if ($expected -eq $actual) { "OK" } else { "MISMATCH — do not install" }
-```
+Outputs are model predictions. Past eval performance does not guarantee future returns. Options can lose more than their premium. Paper-trade before going live.

@@ -2,6 +2,8 @@
 
 Historical release channel for **VFAi-X**, an experimental Windows desktop app for options-market research. It paired a locally hosted vision-language model with a Tradier brokerage connection.
 
+**Community:** [Join the JE Horizon Discord][je-horizon-discord] for questions, benchmarks, and early access.
+
 > **Status:** Archived research project. VFAi-X is no longer developed; its work continues in **Qovaryx**, a Windows trading app by [JE Horizon](https://jehorizon.com/qovaryx/). The source code is private. This repository only holds the historical installer and update artifacts attached to its releases.
 
 ## What the software did
@@ -34,3 +36,7 @@ Model outputs are research output, not recommendations. Options trading can lose
 Credit for the original documentation.
 
 > Thomas D. Jarvis, JE Horizon LLC (https://jehorizon.com)
+
+Questions or feedback? [Join the JE Horizon Discord][je-horizon-discord].
+
+[je-horizon-discord]: https://discord.gg/PtuHZDv5ju

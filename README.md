@@ -28,3 +28,9 @@ Earlier versions of this page quoted model accuracy figures from small internal 
 ## Not financial advice
 
 Model outputs are research output, not recommendations. Options trading can lose more than the premium paid.
+
+## Attribution
+
+Credit for the original documentation.
+
+> Thomas D. Jarvis, JE Horizon LLC (https://jehorizon.com)

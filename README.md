@@ -2,7 +2,7 @@
 
 Historical release channel for **VFAi-X**, an experimental Windows desktop app for options-market research. It paired a locally hosted vision-language model with a Tradier brokerage connection.
 
-**Community:** [Join the JE Horizon Discord][je-horizon-discord] for questions, benchmarks, and early access.
+**Current product:** [Qovaryx on Microsoft Store](https://apps.microsoft.com/detail/9PM4GV91FGFC) · [Product information](https://jehorizon.com/qovaryx/)
 
 > **Status:** Archived research project. VFAi-X is no longer developed; its work continues in **Qovaryx**, a Windows trading app by [JE Horizon](https://jehorizon.com/qovaryx/). The source code is private. This repository only holds the historical installer and update artifacts attached to its releases.
 
